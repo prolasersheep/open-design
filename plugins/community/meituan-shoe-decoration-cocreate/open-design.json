@@ -1,0 +1,96 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "meituan-shoe-decoration-cocreate",
+  "title": "美团鞋服装修协同创作",
+  "title_i18n": {
+    "zh-CN": "美团鞋服装修协同创作",
+    "en": "Meituan Footwear Decoration Co-creation"
+  },
+  "version": "0.1.4",
+  "description": "基于 Open Design 原生预览与批注，实现 poster.hero.3x4 的候选生成、尺寸收口、网感评分、血缘与校验报告闭环。",
+  "license": "MIT",
+  "author": {
+    "name": "Ben",
+    "url": "https://github.com/prolasersheep"
+  },
+  "tags": [
+    "meituan",
+    "shoes",
+    "decoration",
+    "candidate-generation",
+    "first-loop"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "utility",
+    "platform": "desktop",
+    "scenario": "meituan-shoe-decoration-cocreate",
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ]
+    },
+    "useCase": {
+      "query": {
+        "zh-CN": "只处理槽位 {{targetSlot}}。续改要求：{{instruction}}。门店：{{storeId}}；季节：{{season}}；天气：{{weather}}。Open Design Media 只生成主体图；在固定尺寸 Design File 中把图片、商品细节和精确中文作为独立 data-od-id 图层排版，展平后由 Imagician 做尺寸、格式、体积和360px预览，并保留真实调用证据。中文逐字可读、无大面积白色蒙层且每项网感评分有画面证据时，才允许进入待运营确认状态；禁止用 Agent 自评直接通过，永不写美团后台。",
+        "en": "Only process slot {{targetSlot}}. Edit instruction: {{instruction}}. Store: {{storeId}}; season: {{season}}; weather: {{weather}}. Use Open Design Media only for the subject image; compose image, product detail, and exact copy as separate data-od-id layers in a fixed-size Design File. Flatten it, then use Imagician for dimensions, format, bytes, and the 360px preview with real call evidence. Exact copy must remain readable, no large opaque wash may weaken the hero, and every net-sense score needs visible evidence before operator review. Agent self-scoring cannot pass the candidate. Never write to the Meituan backend."
+      }
+    },
+    "inputs": [
+      {
+        "name": "instruction",
+        "label": "续改要求",
+        "type": "string",
+        "required": true,
+        "placeholder": "例如：改成长沙33°C暴晒通勤的夏季女鞋海报，网感优先"
+      },
+      {
+        "name": "targetSlot",
+        "label": "目标槽位",
+        "type": "string",
+        "required": false,
+        "default": "poster.hero.3x4"
+      },
+      {
+        "name": "storeId",
+        "label": "门店 ID",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "season",
+        "label": "季节",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weather",
+        "label": "天气说明",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "capabilities": [
+      "prompt:inject",
+      "fs:read",
+      "fs:write",
+      "bash",
+      "subprocess"
+    ]
+  },
+  "plugin": {
+    "repo": "https://github.com/prolasersheep/meituan-shoe-decoration-cocreate"
+  },
+  "homepage": "https://github.com/prolasersheep/meituan-shoe-decoration-cocreate"
+}
